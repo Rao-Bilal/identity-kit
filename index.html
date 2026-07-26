@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identity Kit & Layout Mockup</title>
+    
+    <!-- Import Google Fonts: Inter (Body) & Fraunces (Headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. Color Palette Variables (Dribbble Ref) --- */
+        :root {
+            --bg-color: #F7F6F2;     /* Warm Near-White */
+            --text-color: #171717;   /* Near-Black */
+            --accent-color: #3F7A6C; /* Sage/Teal */
+            --pink-accent: #E8A0BF;  /* Soft Pink */
+            --muted-color: #888888;  /* Muted Slate for secondary text */
+        }
+
+        /* --- Base Setup & Dotted/Grainy Background Texture --- */
+        body {
+            margin: 0;
+            padding: 40px 20px 80px 20px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            font-family: 'Fraunces', serif;
+            color: var(--text-color);
+            margin-top: 0;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 60px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(23, 23, 23, 0.1);
+            padding-bottom: 10px;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted-color);
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 60px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-favicon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--bg-color);
+            font-family: 'Fraunces', serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .nav-logo-text {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--text-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .btn-download {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        .hero-layout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .social-sidebar {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .image-placeholder {
+            width: 380px;
+            height: 450px;
+            background: linear-gradient(180deg, #E2E8F0 0%, #CBD5E1 100%);
+            border-radius: 200px 200px 0 0;
+            position: relative;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: visible;
+        }
+
+        .loop-line {
+            position: absolute;
+            width: 120%;
+            height: 60%;
+            border: 3px solid var(--accent-color);
+            border-radius: 50%;
+            top: 40%;
+            left: -10%;
+            transform: rotate(-10deg);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .talk-badge {
+            position: absolute;
+            top: 20%;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background-color: var(--bg-color);
+            border: 2px solid var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--accent-color);
+            z-index: 3;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .hero-name {
+            font-family: 'Fraunces', serif;
+            font-size: 5rem;
+            font-weight: 800;
+            margin: 0 0 15px 0;
+            letter-spacing: -0.02em;
+            color: var(--text-color);
+            line-height: 1;
+            text-align: center;
+        }
+
+        .hero-tagline {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.25em; 
+            color: var(--text-color);
+            text-transform: uppercase;
+            margin: 0 0 30px 0;
+            text-align: center;
+        }
+
+        .hero-cta {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero-cta:hover {
+            background-color: #2e5c51;
+            transform: translateY(-2px);
+        }
+
+        /* --- Identity Kit Details --- */
+        .kit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .palette-grid {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .color-card {
+            flex: 1;
+            min-width: 120px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(23, 23, 23, 0.04);
+            background: #ffffff;
+            border: 1px solid rgba(23, 23, 23, 0.05);
+        }
+
+        .color-swatch { height: 80px; width: 100%; }
+        .swatch-bg { background-color: var(--bg-color); border-bottom: 1px solid #eee; }
+        .swatch-text { background-color: var(--text-color); }
+        .swatch-accent { background-color: var(--accent-color); }
+        .swatch-pink { background-color: var(--pink-accent); }
+
+        .color-info {
+            padding: 12px;
+            text-align: center;
+        }
+
+        .color-name { font-weight: 600; margin: 0 0 5px 0; font-size: 0.85rem; }
+        .color-hex { color: var(--muted-color); font-size: 0.75rem; margin: 0; text-transform: uppercase; }
+
+        .style-note {
+            background-color: #ffffff;
+            border-left: 6px solid var(--accent-color);
+            padding: 25px;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 4px 15px rgba(23, 23, 23, 0.04);
+            border: 1px solid rgba(23, 23, 23, 0.05);
+            border-left: 6px solid var(--accent-color);
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        .style-note p { margin: 0 0 10px 0; font-size: 0.95rem; }
+        .style-note p:last-child { margin: 0; color: var(--muted-color); font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Navigation Section (Updated per Sitemap) -->
+        <nav class="navbar">
+            <a href="#" class="nav-logo">
+                <div class="nav-favicon">R</div>
+                <div class="nav-logo-text">rao bilal</div>
+            </a>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Work</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </div>
+            <a href="#" class="btn-download">Download CV &darr;</a>
+        </nav>
+
+        <!-- Hero Section (Claim + CTA) -->
+        <div class="hero-layout">
+            <div class="social-sidebar">
+                <span>In</span>
+                <span>Gh</span>
+                <span>Tw</span>
+            </div>
+
+            <div class="image-placeholder">
+                <div class="loop-line"></div>
+                <div class="talk-badge">LET'S<br>TALK</div>
+                <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 20px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+
+            <h1 class="hero-name">Rao Bilal</h1>
+            <!-- The Claim -->
+            <p class="hero-tagline">Software Engineer // Enterprise Full-Stack Developer</p>
+            <!-- The CTA -->
+            <a href="#" class="hero-cta">Start a Project</a>
+        </div>
+
+        <!-- IDENTITY KIT DETAILS -->
+        <h2 class="section-title">Kit Details</h2>
+        <div class="kit-grid">
+            
+            <div>
+                <div class="palette-grid">
+                    <div class="color-card">
+                        <div class="color-swatch swatch-bg"></div>
+                        <div class="color-info">
+                            <p class="color-name">Paper BG</p>
+                            <p class="color-hex">#F7F6F2</p>
+                        </div>
+                    </div>
+                    
+                    <div class="color-card">
+                        <div class="color-swatch swatch-text"></div>
+                        <div class="color-info">
+                            <p class="color-name">Near Black</p>
+                            <p class="color-hex">#171717</p>
+                        </div>
+                    </div>
+                    
+                    <div class="color-card">
+                        <div class="color-swatch swatch-accent"></div>
+                        <div class="color-info">
+                            <p class="color-name">Sage/Teal</p>
+                            <p class="color-hex">#3F7A6C</p>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch swatch-pink"></div>
+                        <div class="color-info">
+                            <p class="color-name">Soft Pink</p>
+                            <p class="color-hex">#E8A0BF</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="style-note">
+                    <p><strong>Fonts:</strong> Fraunces (Headings) & Inter (Body). <strong>Colors:</strong> #3F7A6C (Sage), #E8A0BF (Pink), #171717 (Text), #F7F6F2 (BG).</p>
+                    <p>Mood: A warm, modern aesthetic with a grainy paper feel; the deep sage anchors the design while the soft pink provides subtle, sparing pops of visual interest to frame the engineering work.</p>
+                </div>
+            </div>
+            
+        </div>
+
+    </div>
+
+</body>
+</html>
